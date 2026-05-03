@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Horizon — Smart Investment Analyzer</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
+                <div>
+                    <div class="logo-text">AI HORIZON</div>
+                    <div class="logo-sub">Smart Investment Analyzer</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-dot">LIVE AI</div>
+                <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Portfolio Modal -->
+    <div class="modal-overlay" id="portfolioModal">
+        <div class="modal-box">
+            <div class="modal-title"><i class="fas fa-briefcase"></i> Enter Your Portfolio</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Stocks ($)</label>
+                    <input type="number" id="pStocks" placeholder="50000">
+                </div>
+                <div class="form-group">
+                    <label>Bonds ($)</label>
+                    <input type="number" id="pBonds" placeholder="25000">
+                </div>
+                <div class="form-group">
+                    <label>Crypto ($)</label>
+                    <input type="number" id="pCrypto" placeholder="10000">
+                </div>
+                <div class="form-group">
+                    <label>Real Estate ($)</label>
+                    <input type="number" id="pRealEstate" placeholder="30000">
+                </div>
+                <div class="form-group">
+                    <label>Gold ($)</label>
+                    <input type="number" id="pGold" placeholder="5000">
+                </div>
+                <div class="form-group">
+                    <label>Cash ($)</label>
+                    <input type="number" id="pCash" placeholder="10000">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-ok" onclick="submitPortfolio()"><i class="fas fa-magic"></i> Analyze Now</button>
+                <button class="modal-cancel" onclick="closeModal('portfolioModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal-box">
+            <div class="modal-title"><i class="fas fa-balance-scale"></i> Compare Assets</div>
+            <div class="compare-grid">
+                <div class="form-group">
+                    <label>Asset 1 Name</label>
+                    <input type="text" id="c1name" placeholder="e.g. Bitcoin">
+                </div>
+                <div class="form-group">
+                    <label>Asset 2 Name</label>
+                    <input type="text" id="c2name" placeholder="e.g. Gold">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-ok" onclick="compareAssets()"><i class="fas fa-chart-bar"></i> Compare</button>
+                <button class="modal-cancel" onclick="closeModal('compareModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Main -->
+    <main>
+        <!-- Quick Prompts -->
+        <div class="quick-bar">
+            <button class="quick-btn qb-blue" onclick="quickAsk('How do I start investing with $1000?')">
+                <i class="fas fa-rocket"></i> Beginner's Guide
+            </button>
+            <button class="quick-btn qb-green"
+                onclick="quickAsk('What are the best ETFs for long-term wealth building?')">
+                <i class="fas fa-seedling"></i> Best ETFs
+            </button>
+            <button class="quick-btn qb-purple"
+                onclick="quickAsk('Explain portfolio diversification strategy with examples')">
+                <i class="fas fa-layer-group"></i> Diversification
+            </button>
+            <button class="quick-btn qb-gold"
+                onclick="quickAsk('What is risk vs return in investing and how to balance it?')">
+                <i class="fas fa-balance-scale"></i> Risk vs Return
+            </button>
+            <button class="quick-btn qb-pink"
+                onclick="quickAsk('How to invest safely during a market crash or recession?')">
+                <i class="fas fa-shield-alt"></i> Bear Market Safety
+            </button>
+        </div>
+
+        <!-- Chat -->
+        <div class="chat-wrapper">
+            <div id="messages">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-orb">🤖</div>
+                    <div class="welcome-title">AI HORIZON</div>
+                    <p class="welcome-sub">Your intelligent investment advisor. Ask anything about stocks, mutual funds,
+                        crypto, portfolio strategy, risk management — and get live AI analysis with auto-generated
+                        charts.</p>
+                </div>
+            </div>
+            <div class="input-bar">
+                <input type="text" id="msgInput" placeholder="Ask about stocks, bonds, crypto, portfolio strategy..." />
+                <button class="send-btn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+            <button class="act-btn act-clear" onclick="clearChat()"><i class="fas fa-trash"></i> Clear Chat</button>
+            <button class="act-btn act-portfolio" onclick="openModal('portfolioModal')"><i class="fas fa-briefcase"></i>
+                My Portfolio</button>
+            <button class="act-btn act-summary" onclick="summarizeChat()"><i class="fas fa-file-alt"></i>
+                Summarize</button>
+            <button class="act-btn act-compare" onclick="openModal('compareModal')"><i class="fas fa-chart-bar"></i>
+                Compare Assets</button>
+            <button class="act-btn act-news"
+                onclick="quickAsk('What are the top 5 investment opportunities and market trends right now in 2024?')"><i
+                    class="fas fa-newspaper"></i> Market Trends</button>
+        </div>
+    </main>
+
+    <footer>
+        Built by <span>Aviral trivedi · Chidrup Shrimali · Samidha Raje</span> &nbsp;·&nbsp; AI Horizon · INT428 AI Essentials
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="chat.js"></script>
+</body>
+
+</html>

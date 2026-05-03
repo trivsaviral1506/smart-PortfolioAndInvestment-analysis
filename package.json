@@ -1,0 +1,9 @@
+{
+  "name": "ai-horizon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Investment Diversification Guide powered by Groq AI",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
